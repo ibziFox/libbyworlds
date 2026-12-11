@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fish and Ships player guide</title>
+<meta name="claude:search" content="A player guide for the VRChat world Fish and Ships. It has a loadout planner that adds up rod, line, bobber, bait and enchant stats and shows bite time and rare fish odds, plus tables of every rod, line, bobber, bait and enchant, catch odds, gem odds, weather by island and sea events. Ocean blue game wiki style page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a game wiki page players keep open while they fish
+   IDEA a ship's chart table: the planner as the captain's loadout board, tables as the logbook
+   PICTURE the live planner: five gear picks, stat bars and the odds they give, at the top
+   COLOUR deep sea header, white pages, fox orange accent, rarity colours on tags
+   TYPE Lilita One display + Nunito text
+   LAYOUT slim header band, planner (picks left, results right), section links, then tables; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#13243a,#eef4ff);--soft:light-dark(#4a5b72,#a9b8cf);--tint:light-dark(#eef7fd,#15223a);--card:light-dark(#ffffff,#1a2a45);--edge:light-dark(#d5e6f3,#26385a);--fox:#ff7a2f;--fox-ink:light-dark(#c4501a,#ff9a5c);--sea:light-dark(#0f5a8f,#1a2654);--sea2:light-dark(#0a3f6b,#121a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Lilita One","Nunito",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
+h3{font-size:22px;margin:24px 0 8px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Lilita One",sans-serif;font-size:22px;text-decoration:none;white-space:nowrap}
+.logo svg{width:32px;height:32px}
+.scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.scroll a{flex:none;text-decoration:none;font-weight:800;padding:10px 10px;border-radius:0;font-size:15px}
+.scroll a:hover{background:var(--tint)}
+@media(max-width:900px){nav .scroll{display:none}}
+.top{background:linear-gradient(var(--sea),var(--sea2));color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.top h1{font-size:clamp(36px,5vw,52px)}
+.top p{color:#d4ecff;margin-top:8px;max-width:60ch}
+.ver{background:#ffc900;color:#13243a;font-weight:800;border-radius:0;padding:6px 14px;font-size:15px;white-space:nowrap}
+.warn{background:#ffefe4;color:#7a2e08;border-radius:0;padding:10px 14px;margin-top:16px;font-weight:600;font-size:15px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-top:6px solid var(--fox);padding:22px 0 0}
+.pick{display:grid;gap:12px}
+.pick label{display:grid;gap:4px;font-weight:800;font-size:15px}
+select{font:16px Nunito,sans-serif;min-height:44px;padding:0 12px;border-radius:0;border:1px solid var(--edge);background:var(--bg);color:var(--ink);width:100%}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffc900;outline-offset:2px}
+.reset{justify-self:start;font:800 15px Nunito,sans-serif;background:none;border:0;color:var(--fox-ink);min-height:44px;cursor:pointer;padding:0}
+.res h2{font-size:26px}
+.bars{display:grid;gap:10px;margin:14px 0 18px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:10px;align-items:center;font-weight:800;font-size:15px}
+.bar .t{height:14px;border-radius:0;background:var(--tint);overflow:hidden}
+.bar .f{height:100%;border-radius:0;background:var(--fox)}
+.bar .f.neg{background:#d23c4b}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.out div{border-left:4px solid var(--fox);padding:4px 12px}
+.out b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:24px;white-space:nowrap}
+.out span{font-size:14px;color:var(--soft);font-weight:600}
+.note{color:var(--soft);font-size:14px;margin-top:12px}
+.tw{overflow-x:auto;border-top:2px solid var(--ink);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
+th{background:var(--tint);font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c{white-space:nowrap}
+.r{display:inline-block;font-weight:800;font-size:13px;padding:2px 8px;color:#fff;white-space:nowrap;border-left:4px solid rgba(0,0,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font:800 14px Nunito,sans-serif;min-height:40px;padding:0 14px;border-radius:0;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{font:16px Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:0;border:1px solid var(--edge);background:var(--bg);color:var(--ink);width:min(100%,320px);margin-top:10px}
+.sec{border-top:1px solid var(--edge)}
+.lede{color:var(--soft);max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.tips{margin:12px 0 0;padding-left:20px;max-width:75ch}
+ul.tips li{margin-bottom:6px}
+footer{background:#0b1322;color:#b7c4d8;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#fff;font-weight:800;text-decoration:none}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}.bar{grid-template-columns:6em minmax(0,1fr) 3.5em}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Back to Libby~ Worlds">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8 L14 16 L26 16 L34 8 L33 22 Q32 34 20 36 Q8 34 7 22 Z" fill="#ff7a2f"/><path d="M12 24 Q20 32 28 24 Q26 34 20 34 Q14 34 12 24Z" fill="#fff"/><circle cx="15" cy="21" r="2" fill="#13243a"/><circle cx="25" cy="21" r="2" fill="#13243a"/></svg>
+      Libby~ Worlds
+    </a>
+    <div class="scroll">
+      <a href="#planner">Planner</a><a href="#stats">Stats</a><a href="#odds">Odds</a><a href="#rods">Rods</a><a href="#tackle">Tackle</a><a href="#bait">Bait</a><a href="#enchants">Enchants</a><a href="#weather">Weather</a><a href="#events">Sea events</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Fish and Ships player guide</h1>
+      <p>Every rod, line, bobber, bait and enchant, with the numbers the game uses. Plan a loadout, then go catch something huge.</p>
+    </div>
+    <span class="ver">Game version 1.0.51</span>
+  </div>
+  <div class="wrap"><p class="warn">Spoilers: rod sources name quests, islands and NPCs.</p></div>
+</header>
+
+<section class="band" id="planner" style="padding-top:0">
+  <div class="wrap">
+    <div class="plan">
+      <div class="panel pick">
+        <h2>Loadout planner</h2>
+        <label>Rod<select id="pRod"></select></label>
+        <label>Line<select id="pLine"></select></label>
+        <label>Bobber<select id="pBob"></select></label>
+        <label>Bait<select id="pBait"></select></label>
+        <label>Enchant<select id="pEnc"></select></label>
+        <button class="reset" id="pReset" type="button">Reset to starter gear</button>
+      </div>
+      <div class="panel res" aria-live="polite">
+        <h2 id="rTitle">Your totals</h2>
+        <div class="bars" id="rBars"></div>
+        <div class="out" id="rOut"></div>
+        <p class="note" id="rNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="stats">
+  <div class="wrap">
+    <h2>What each stat does</h2>
+    <p class="lede">Your total for each stat is rod + line + bobber + bait + enchant.</p>
+    <div class="tw"><table><thead><tr><th>Stat</th><th>In short</th><th>Exact math</th><th>Comes from</th></tr></thead><tbody id="tStats"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band sec" id="odds">
+  <div class="wrap two">
+    <div>
+      <h2>Base catch odds</h2>
+      <p class="lede">No Luck, with a rod that can catch everything. 15% of catches are junk or treasure before rarity is rolled.</p>
+      <div class="tw"><table><thead><tr><th>Rarity</th><th class="n">Base weight</th><th>Notes</th></tr></thead><tbody id="tOdds"></tbody></table></div>
+    </div>
+    <div>
+      <h2>Enchanting</h2>
+      <p class="lede">Cradle your rod at the Lodestone altar and place a gem. One enchant per rod, and a new roll always replaces the old one. Fuse 3 Rough into 1 Cut. 3 Cut give a 15% shot at an Abyssal.</p>
+      <div class="tw"><table><thead><tr><th>Roll</th><th class="n">Rough</th><th class="n">Cut</th><th class="n">Abyssal</th></tr></thead><tbody id="tGems"></tbody></table></div>
+      <p class="note">Gem finds: Rough 86%, Cut 13.5%, Abyssal 0.5%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="rods">
+  <div class="wrap">
+    <h2>Rods</h2>
+    <p class="lede">Max Catch is the rarest fish a rod can catch, which is not the rod's own rarity. Rods give no Lure.</p>
+    <div class="chips" id="rodChips"></div>
+    <div class="tw"><table><thead><tr><th>Rod</th><th>Rarity</th><th>Max catch</th><th class="n">Luck</th><th class="n">Str</th><th class="n">Salv</th><th class="n">Mut</th><th>How to get</th><th>Cost</th></tr></thead><tbody id="tRods"></tbody></table></div>
+    <p class="note">Forge Parts: each forged rod needs 3 (Blank, Reel, Tip). A tier's parts can drop on any catch with any rod once you own a rod of the rarity below it. Libby's Lucky Star and the Oath count as Celestial. A part you have never drops again, and none drop while a sell-fish quest is active.</p>
+  </div>
+</section>
+
+<section class="band sec" id="tackle">
+  <div class="wrap two">
+    <div>
+      <h2>Lines</h2>
+      <p class="lede">Your line sets the bite window: how long you have to click once a fish bites.</p>
+      <div class="tw"><table><thead><tr><th>Line</th><th class="n">Luck</th><th class="n">Str</th><th class="n">Bite</th><th>Where</th><th>Cost</th></tr></thead><tbody id="tLines"></tbody></table></div>
+    </div>
+    <div>
+      <h2>Bobbers</h2>
+      <p class="lede">Small boosts. Pick one that covers your rod's weak stat.</p>
+      <div class="tw"><table><thead><tr><th>Bobber</th><th class="n">Luck</th><th class="n">Lure</th><th class="n">Str</th><th class="n">Salv</th><th>Where</th><th>Cost</th></tr></thead><tbody id="tBobs"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="bait">
+  <div class="wrap">
+    <h2>Bait</h2>
+    <p class="lede">Sold by SCP Pepper on the ship. One bait per cast. Targeted bait makes its fish group 5x as likely and never changes rarity. Krill Brick is the Luck bait.</p>
+    <div class="tw"><table><thead><tr><th>Bait</th><th class="n">Luck</th><th class="n">Lure</th><th>Notes</th><th>25 / 250 pack</th></tr></thead><tbody id="tBait"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band sec" id="enchants">
+  <div class="wrap">
+    <h2>Enchants</h2>
+    <p class="lede">Stats only count while the condition is met. Negatives are the trade-off.</p>
+    <div class="chips" id="encChips"></div>
+    <input class="search" id="encSearch" type="search" placeholder="Search enchants" aria-label="Search enchants">
+    <div class="tw"><table><thead><tr><th>Enchant</th><th>Rarity</th><th class="n">Lure</th><th class="n">Luck</th><th class="n">Str</th><th class="n">Salv</th><th class="n">Mut</th><th>Special</th><th>Active when</th></tr></thead><tbody id="tEnc"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band sec" id="weather">
+  <div class="wrap">
+    <h2>Weather by area</h2>
+    <p class="lede">Clear and Cloudy count as calm seas, but only while no sea event is running. A Tempest counts as a storm.</p>
+    <div class="tw"><table><thead><tr><th>Area</th><th class="n">Clear</th><th class="n">Cloudy</th><th class="n">Rain</th><th class="n">Storm</th><th>Good for</th></tr></thead><tbody id="tWx"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band sec" id="events">
+  <div class="wrap">
+    <h2>Sea events</h2>
+    <p class="lede">Each 40 minute day rolls its own events. 60% of nights bring a night event.</p>
+    <div class="tw"><table><thead><tr><th>Event</th><th>When</th><th class="n">Chance</th><th class="n">Lasts</th><th>About once every</th><th>What it brings</th></tr></thead><tbody id="tEv"></tbody></table></div>
+    <ul class="tips">
+      <li>In open water, 40% of catches come from the event's fish. Island spots and ponds stay island fish.</li>
+      <li>Night events also count as night for "At night" enchants.</li>
+      <li>A Tempest and a night event can share a day. Snowfall never shares a day.</li>
+      <li>A new instance's first night never has an event, so hopping instances won't bring one sooner.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>&copy; 2026 Libby~ Worlds. Not affiliated with VRChat Inc.</span>
+    <span><a href="../index.html">Back to Libby~ Worlds</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const TIERS=["Common","Uncommon","Rare","Epic","Legendary","Mythic","Celestial","Astral","Infernal","Aetheric","Obsidian"];
+const RC={Common:"#7b8794",Uncommon:"#3f9d4a",Rare:"#2f7fd1",Epic:"#8a4fd8",Legendary:"#e07a12",Mythic:"#d23c6b",Celestial:"#1aa3b8",Astral:"#4b4fd6",Infernal:"#b3261e",Aetheric:"#2c9c86",Obsidian:"#2a2a33"};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tag=r=>`<span class="r" style="background:${RC[r]||"#666"}">${esc(r)}</span>`;
+const n=v=>v?(v>0&&typeof v==="number"?"+"+v:v):"-";
+const $=id=>document.getElementById(id);
+
+const STATS=[["Lure","Fish bite sooner.","Wait = 8 to 25 s (avg 16.5 s) / (1 + Lure/100). +100 Lure halves it. Trolling x0.75, island ponds x0.8. Floor -50.","Bait, bobber, enchant (rods give none)"],["Luck","Rarer fish.","Each rarity's weight x (1 + Luck/100) ^ tier (Common is tier 0, Mythic tier 5). +50 Luck: Uncommon x1.5, Mythic x7.6. Floor -80.","Rod, line, bobber, bait, enchant"],["Strength","Bigger fish.","Huge (base 4%), Gigantic (1%) and Titanic (0.3%) odds x (1 + Strength/100). Normal catches get heavier by up to Strength/500. Range -50 to +300.","Rod, line, bobber, enchant"],["Salvage","More gems, treasure and Candy Canes.","Gem chance 3.5% per catch x (1 + Salvage/100), cap 35%. Treasure share of junk 10% x same, cap 60%. Candy Canes in season 6% (15% in Snowfall) x same, cap 40%.","Rod, bobber, enchant"],["Mutation","More mutated catches (Golden, Prismatic, Abyssal...).","Base 2.5% per creature x (1 + Mutation/100). Mutation Surge x2. Doubled in the four sea events. Demonic (Infernal Mark) x2 more beyond The Halo.","Rod, enchant"],["Bite window","Seconds to click once a fish bites.","Line window + bobber extra. Miss it and the fish gets away.","Line, bobber"],["Max Catch","Rarest fish the rod can catch.","Set by the rod. Rarities above it never roll. Abyssal Pact adds +1.","Rod (+ enchant)"]];
+const ODDS=[["Common","60.0%",""],["Uncommon","25.0%","Trolling (line taut, ship moving): Uncommon and up x1.35."],["Rare","10.0%",""],["Epic","4.0%",""],["Legendary","1.3%",""],["Mythic","0.100%",""],["Celestial","0.025%","From here up you need a rod whose Max Catch reaches the tier."],["Astral","0.006%",""],["Infernal","0.00156%",""],["Aetheric","0.00039%","Aetheric and Obsidian fish live beyond The Halo."],["Obsidian","0.00010%",""]];
+const GEMS=[["Common","58%","18%","-"],["Uncommon","30%","32%","8%"],["Rare","10%","30%","24%"],["Epic","2%","14%","36%"],["Legendary","-","5%","24%"],["Mythic","-","1%","8%"]];
+// name, rarity, max, luck, str, salv, mut, how, cost
+const RODS=[["Stick Rod","Common","Uncommon",0,0,0,0,"Starter rod","Free"],["Driftwood Rod","Uncommon","Rare",10,5,0,0,"Libby's stall, on the ship","5s"],["Brass Rod","Rare","Epic",10,10,10,0,"Libby's stall, on the ship","15s"],["Captain's Rod","Rare","Epic",20,8,7,0,"Libby's stall, on the ship","60s"],["Coral Whisker","Rare","Epic",18,10,12,0,"Quest: Gerald's Big Sister (Hazel)","Quest reward"],["Tanglestalk","Rare","Epic",8,24,8,0,"Quest: The Kelp Giant (Juniper, Fox Harbor)","Quest reward"],["Prism Pole","Rare","Epic",28,4,8,0,"Quest: Shiny Finds Shiny (Opal, Crystal Shoals)","Quest reward"],["Bogroot Switch","Epic","Legendary",15,15,30,0,"Juan's stall, after quest The Big Pot","2g"],["Ticktock Reel","Epic","Legendary",20,20,20,0,"Rusty's stall, after quest Mainspring (Pip)","3g"],["Sporelight Wand","Epic","Legendary",40,10,10,5,"Ryne's stall, after quest Living Light","2g 50s"],["Salvager's Gaff","Epic","Legendary",10,10,40,0,"Quest: X Marks the Spot (Rusty, Wrecker's Reach)","Quest reward"],["Abyssal Spine","Epic","Legendary",15,40,5,0,"Quest: A Rib Worth Carving (Marlow, Leviathan's Rest)","Quest reward"],["Candy Cane Rod","Epic","Legendary",25,10,25,0,"Winter Festival tab (until Jan 3)","75 Candy Canes"],["Cinderwhip","Legendary","Mythic",20,45,15,0,"Quest: Into the Crater (Scarlet, Ember Peak)","Quest reward"],["Rimebiter","Legendary","Mythic",25,40,15,0,"Quest: Through the Ice (Ashie, Frostfang)","Quest reward"],["Idol's Reach","Legendary","Mythic",30,10,40,0,"Quest: The Sphinx Below (Tobias, Drowned Temple)","Quest reward"],["Rainspinner","Legendary","Mythic",40,20,20,0,"Quest: Top of the Falls (Gale, Cascade Isle)","Quest reward"],["Lantern Tail","Legendary","Mythic",35,25,20,0,"Quest: The Lantern Below (Clove)","Quest reward"],["Crimson Tide","Mythic","Mythic",35,50,20,0,"Blood Moon quest chain (Scarlet), forged at the Lodestone","10g"],["Veilweaver","Mythic","Mythic",50,20,35,0,"Aurora Veil quest chain (Opal), forged at the Lodestone","10g"],["Wishcaster","Mythic","Mythic",60,20,25,0,"Starfall quest chain (Ashie), forged at the Lodestone","10g"],["Stormcaller","Mythic","Mythic",30,55,20,0,"Tempest quest chain (Gale), forged at the Lodestone","10g"],["The Old Mariner's Oath","Celestial","Celestial",40,40,40,10,"Tobias's secret quest chain, forged at the Lodestone","25g"],["Libby's Lucky Star","Celestial","Astral",55,45,40,10,"Quest: Libby's Lucky Star (light all 13 stars)","Quest reward"],["Dawnchaser","Celestial","Celestial",50,45,30,0,"3 Forge Parts (1 in 1600 per catch, once you own a Mythic rod), Anvil Forge (Underburn)","15g + 3 Cut Gems"],["Seraph's Quill","Celestial","Celestial",65,25,35,0,"3 Forge Parts (1 in 1600 per catch, once you own a Mythic rod), Anvil Forge (Underburn)","15g + 3 Cut Gems"],["Moonweaver","Celestial","Celestial",40,30,55,0,"3 Forge Parts (1 in 1600 per catch, once you own a Mythic rod), Anvil Forge (Underburn)","15g + 3 Cut Gems"],["Aurora Spindle","Astral","Astral",70,40,50,0,"3 Forge Parts (1 in 2400 per catch, once you own a Celestial rod), Anvil Forge (Underburn)","30g + 2 Abyssal Gems"],["Nebula Rod","Astral","Astral",55,45,60,0,"3 Forge Parts (1 in 2400 per catch, once you own a Celestial rod), Anvil Forge (Underburn)","30g + 2 Abyssal Gems"],["Constellation Pike","Astral","Astral",60,65,35,0,"3 Forge Parts (1 in 2400 per catch, once you own a Celestial rod), Anvil Forge (Underburn)","30g + 2 Abyssal Gems"],["Emberwyrm","Infernal","Infernal",50,90,50,0,"3 Forge Parts (1 in 3000 per catch, once you own an Astral rod), Anvil Forge (Underburn)","60g + 5 Abyssal Gems"],["Prism Seraphim","Aetheric","Aetheric",100,60,65,0,"3 Forge Parts (1 in 3000 per catch, once you own an Infernal rod), Anvil Forge (Underburn)","90g + 7 Abyssal Gems"],["The Obsidian Echo","Obsidian","Obsidian",100,95,75,0,"3 Forge Parts (1 in 3000 per catch, once you own an Aetheric rod), Anvil Forge (Underburn)","150g + 10 Abyssal Gems"]];
+// name, luck, lure, str, salv, bite, where, cost
+const LINES=[["Twine",0,0,0,0,1.2,"Starter line","Free"],["Silk Line",0,0,0,0,1.6,"Libby's stall, on the ship","4s"],["Gilded Braid",0,0,0,0,2.0,"Libby's stall, on the ship","60s"],["Kelp Braid",0,0,3,0,1.4,"Juan, Mangrove Hollow","30s"],["Wire Leader",0,0,8,0,1.3,"Rusty, Wrecker's Reach","1g 50s"],["Frostspun Line",3,0,0,0,1.8,"Ashie, Frostfang Isle","2g"],["Spidersilk",5,0,0,0,1.7,"Ryne, Glowcap Grotto","2g 50s"],["Abyss Line",0,0,6,0,2.2,"Marlow, Leviathan's Rest","5g"]];
+const BOBS=[["Cork Bobber",0,0,0,0,0,"Starter bobber","Free"],["Brass Float",4,0,0,0,0,"Libby's stall, on the ship","3s"],["Glass Orb",10,0,0,0,0,"Quest: Colors of the Deep (Chai)","Quest reward"],["Peppermint Bobber",5,0,0,0,0,"Winter Festival tab (until Jan 3)","15 Candy Canes"],["Lily Pad Float",3,5,0,0,0,"Juan, Mangrove Hollow","40s"],["Frog Float",4,8,0,0,0,"Froggi, Cascade Isle","80s"],["Ember Bead",3,0,4,0,0,"Scarlet, Ember Peak","1g"],["Frost Bell",5,0,0,0,0.2,"Ashie, Frostfang Isle","1g 50s"],["Wreck Buoy",4,0,0,6,0,"Rusty, Wrecker's Reach","1g 50s"],["Glowcap Puff",8,0,0,0,0,"Ryne, Glowcap Grotto","2g"],["Idol Eye",5,0,0,10,0,"Tobias, Drowned Temple","3g"],["Prism Shard",12,0,0,0,0,"Opal, Crystal Shoals","4g"]];
+// name, luck, lure, note, cost
+const BAIT=[["No bait",0,0,"",""],["Garden Worms",0,15,"Cheap and cheerful. Everything nibbles a worm.","10c / 90c"],["Shrimp Bits",0,30,"A proper snack. Bites come quicker.","40c / 3s 60c"],["Glow Grubs",5,45,"Fast bites, a touch of luck.","1s 50c / 13s 50c"],["Kraken Ink Paste",10,60,"The fastest bait, with a little luck.","5s / 45s"],["Krill Brick",20,40,"The rarity bait: most Luck of any bait.","6s / 54s"],["Squid Strips",0,40,"Targets Sharks & Predators.","1s / 9s"],["Sandworms",0,40,"Targets Bottom Dwellers.","1s / 9s"],["Mudminnows",0,40,"Targets Eels & Serpents.","1s / 9s"],["Shimmer Flies",0,40,"Targets Reef Oddities.","1s / 9s"],["Glass Shrimp",0,40,"Targets Squid & Jellies.","1s / 9s"],["Berry Mash",0,40,"Targets Critters: turtles, otters, frogs, seals.","1s / 9s"]];
+// name, rarity, lure, luck, str, salv, mut, special, when
+const ENC=[["Barnacled","Common",0,5,0,0,0,"","Always"],["Salted","Common",8,0,0,0,0,"","Always"],["Tarred","Common",0,0,8,0,0,"","Always"],["Rusty Hook","Common",0,0,0,8,0,"","Always"],["Greased Reel","Common",12,-4,0,0,0,"","Always"],["Heavy Sinker","Common",-6,0,12,0,0,"","Always"],["Lucky Knot","Common",0,8,-4,0,0,"","Always"],["Morning Tide","Common",15,0,0,0,0,"","By day"],["Moonlit","Common",0,12,0,0,0,"","At night"],["Drizzle","Common",18,0,0,0,0,"","In the rain"],["Steady Keel","Common",0,0,14,0,0,"","While anchored"],["Tailwind","Common",14,0,0,0,0,"","While sailing"],["Beachcomber","Common",0,-4,0,14,0,"","Always"],["Plain Sailing","Common",6,6,0,0,0,"","On calm seas"],["Brass Bound","Uncommon",0,5,15,0,0,"","Always"],["Sea Dog","Uncommon",15,8,0,0,0,"","Always"],["Wrecker's","Uncommon",-5,0,0,20,0,"","Always"],["Gale Touched","Uncommon",0,18,0,0,0,"","In storms"],["Rain Dancer","Uncommon",10,15,0,0,0,"","In the rain"],["Night Owl","Uncommon",20,0,0,0,0,"","At night"],["Sun Bleached","Uncommon",0,15,0,0,0,"","By day"],["Trawler","Uncommon",5,0,22,0,0,"","While sailing"],["Harbor Rat","Uncommon",0,0,0,18,0,"","While anchored"],["Glassy Sea","Uncommon",0,14,8,0,0,"","On calm seas"],["Scholar's","Uncommon",0,0,0,0,0,"+15% XP","Always"],["Gemsniffer","Uncommon",0,0,0,0,0,"+40% Gem Find","Always"],["Steam Fed","Uncommon",25,0,-8,0,0,"","Always"],["Deep Pull","Rare",-10,0,30,0,0,"","Always"],["Gilded","Rare",0,25,0,10,0,"","Always"],["Storm Chaser","Rare",25,20,0,0,0,"","In storms"],["Starlit","Rare",0,30,0,0,0,"","At night"],["Treasure Map","Rare",0,0,0,10,0,"+50% Treasure Find","Always"],["Prospector","Rare",0,0,0,0,0,"+75% Gem Find","Always"],["Stargazer","Rare",0,40,0,0,0,"","Starfall"],["Aurora Kissed","Rare",15,35,0,0,0,"","Aurora Veil"],["Clockwork","Rare",35,0,0,0,0,"","Always"],["Leviathan Line","Rare",0,-10,35,0,0,"","Always"],["Festive","Rare",0,0,0,40,0,"","Snowfall"],["Mutagenic","Rare",0,0,0,0,15,"","Always"],["Tempest Born","Epic",0,25,40,0,0,"","Tempest"],["Wayfarer","Epic",30,20,0,0,0,"","While sailing"],["Abyss Gazer","Epic",-15,45,0,0,0,"","Always"],["Twin Hook","Epic",0,0,0,0,0,"10% Double Catch","Always"],["Grand Scholar","Epic",0,0,0,0,0,"+40% XP","Always"],["Titan's Grip","Epic",0,0,15,0,0,"25% chance of +1 Size (x1.8 weight)","Always"],["Sunken Fortune","Epic",0,0,0,25,0,"+100% Treasure Find","Always"],["Eclipse","Epic",-10,50,0,0,0,"","At night"],["Coal Heart","Epic",40,-15,20,0,0,"","Always"],["Crystal Sense","Epic",0,0,0,0,0,"+150% Gem Find","Always"],["Bloodbound","Legendary",0,60,30,0,0,"","Blood Moon"],["Kraken's Due","Legendary",0,20,55,0,0,"","Always"],["Siren Song","Legendary",50,30,0,0,0,"","Always"],["Twin Tide","Legendary",0,0,0,0,0,"25% Double Catch","Always"],["Golden Age","Legendary",20,40,0,40,0,"","Always"],["Starforged","Legendary",0,10,0,0,0,"+1 tier on every catch (up to Epic)","Always"],["Mutation Surge","Legendary",0,20,0,0,0,"Mutation x2","Always"],["Leviathan's Crown","Mythic",30,60,60,0,0,"","Always"],["Abyssal Pact","Mythic",0,30,0,40,0,"Max Catch +1 (up to Mythic)","Always"],["Infernal Mark","Mythic",0,45,0,0,0,"Demonic: +1 tier and Mutation x2 beyond The Halo","Always"],["Eternal Tide","Mythic",25,25,0,0,0,"35% Double Catch","Always"]];
+const WX=[["The Open Sea","45%","30%","15%","10%","A bit of everything"],["Fox Harbor","58%","31%","8%","3%","Calm seas"],["Lagoon Cay","63%","26%","8%","3%","Calm seas (one of the clearest)"],["Crystal Shoals","63%","26%","8%","3%","Calm seas (one of the clearest)"],["Kelp Spires","57%","27%","11%","5%","Calm seas"],["Cascade Isle","50%","28%","18%","5%","Rain"],["Drowned Temple","47%","28%","18%","7%","Rain"],["Glowcap Grotto","44%","35%","15%","7%","Mixed"],["Clockwork Atoll","42%","36%","14%","7%","Mixed"],["The Lodestone","41%","42%","12%","5%","Overcast, mostly calm"],["Frostfang Isle","39%","41%","14%","6%","Overcast"],["Ember Peak","37%","40%","11%","12%","Storms"],["Leviathan's Rest","28%","44%","16%","13%","Storms"],["Mangrove Hollow","24%","48%","22%","6%","Rain (the rainiest island)"],["Wrecker's Reach","28%","40%","18%","14%","Storms (the stormiest island)"],["The Underburn","100%","0%","0%","0%","Always still. No weather beyond The Halo"]];
+const EV=[["Blood Moon","Night","30% of nights","12 min","3.3 days (~2 h)","Its own fish. Mutations x2. Bloodbound wakes up."],["Aurora Veil","Night","15% of nights","12 min","6.7 days (~4.5 h)","Its own fish. Mutations x2. Your splashes glow. Aurora Kissed wakes up."],["Starfall","Night","15% of nights","12 min","6.7 days (~4.5 h)","Its own fish. Mutations x2."],["Tempest","Afternoon","8% of days","9 min","12.5 days (~8 h)","Its own fish. Mutations x2. Counts as a storm and as rain. Tempest Born wakes up."],["Snowfall","Dusk, Winter Festival only","~11% of days","6 min","~9 days (~6 h)","Regular fish, more Candy Canes (15% instead of 6%). Festive wakes up."]];
+
+$("tStats").innerHTML=STATS.map(r=>`<tr><td class="c"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("");
+$("tOdds").innerHTML=ODDS.map(r=>`<tr><td>${tag(r[0])}</td><td class="n">${r[1]}</td><td>${esc(r[2])}</td></tr>`).join("");
+$("tGems").innerHTML=GEMS.map(r=>`<tr><td>${tag(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join("");
+$("tLines").innerHTML=LINES.map(r=>`<tr><td class="c"><b>${esc(r[0])}</b></td><td class="n">${n(r[1])}</td><td class="n">${n(r[3])}</td><td class="n">${r[5].toFixed(1)} s</td><td>${esc(r[6])}</td><td class="c">${esc(r[7])}</td></tr>`).join("");
+$("tBobs").innerHTML=BOBS.map(r=>`<tr><td class="c"><b>${esc(r[0])}</b>${r[5]?` <span class="note">+${r[5]} s bite</span>`:""}</td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[3])}</td><td class="n">${n(r[4])}</td><td>${esc(r[6])}</td><td class="c">${esc(r[7])}</td></tr>`).join("");
+$("tBait").innerHTML=BAIT.slice(1).map(r=>`<tr><td class="c"><b>${esc(r[0])}</b></td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td>${esc(r[3])}</td><td class="c">${esc(r[4])}</td></tr>`).join("");
+$("tWx").innerHTML=WX.map(r=>`<tr><td class="c"><b>${esc(r[0])}</b></td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td>${esc(r[5])}</td></tr>`).join("");
+$("tEv").innerHTML=EV.map(r=>`<tr><td class="c"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td></tr>`).join("");
+
+let rodF="All";
+const rodTiers=["All",...TIERS.filter(t=>RODS.some(r=>r[1]===t))];
+const drawRods=()=>{$("rodChips").innerHTML=rodTiers.map(t=>`<button type="button" aria-pressed="${t===rodF}" data-t="${t}">${t}</button>`).join("");
+$("tRods").innerHTML=RODS.filter(r=>rodF==="All"||r[1]===rodF).map(r=>`<tr><td class="c"><b>${esc(r[0])}</b></td><td>${tag(r[1])}</td><td>${tag(r[2])}</td><td class="n">${n(r[3])}</td><td class="n">${n(r[4])}</td><td class="n">${n(r[5])}</td><td class="n">${n(r[6])}</td><td>${esc(r[7])}</td><td class="c">${esc(r[8])}</td></tr>`).join("");};
+$("rodChips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){rodF=b.dataset.t;drawRods();}});
+drawRods();
+
+let encF="All",encQ="";
+const conds=["All",...new Set(ENC.map(r=>r[8]))];
+const drawEnc=()=>{$("encChips").innerHTML=conds.map(t=>`<button type="button" aria-pressed="${t===encF}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+const q=encQ.toLowerCase();
+$("tEnc").innerHTML=ENC.filter(r=>(encF==="All"||r[8]===encF)&&(!q||(r[0]+" "+r[7]).toLowerCase().includes(q))).map(r=>`<tr><td class="c"><b>${esc(r[0])}</b></td><td>${tag(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[3])}</td><td class="n">${n(r[4])}</td><td class="n">${n(r[5])}</td><td class="n">${n(r[6])}</td><td>${esc(r[7]||"-")}</td><td class="c">${esc(r[8])}</td></tr>`).join("")||`<tr><td colspan="9">No enchants match.</td></tr>`;};
+$("encChips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){encF=b.dataset.t;drawEnc();}});
+$("encSearch").addEventListener("input",e=>{encQ=e.target.value;drawEnc();});
+drawEnc();
+
+const fill=(id,arr,label)=>{$(id).innerHTML=arr.map((r,i)=>`<option value="${i}">${esc(label(r))}</option>`).join("");};
+fill("pRod",RODS,r=>`${r[0]} (${r[1]})`);
+fill("pLine",LINES,r=>`${r[0]} (${r[5].toFixed(1)} s)`);
+fill("pBob",BOBS,r=>r[0]);
+fill("pBait",BAIT,r=>r[0]);
+fill("pEnc",[["No enchant","",0,0,0,0,0,"","Always"],...ENC],r=>r[1]?`${r[0]} (${r[1]})`:r[0]);
+const KEY="fas-planner";
+const ids=["pRod","pLine","pBob","pBait","pEnc"];
+$("pRod").value="3";$("pLine").value="1";$("pBob").value="1";$("pBait").value="3";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)ids.forEach((k,i)=>{if(s[i]!=null&&$(k).options[s[i]])$(k).value=s[i];});}catch(e){}
+const pct=v=>v>=10?v.toFixed(0)+"%":v>=1?v.toFixed(1)+"%":v.toFixed(2)+"%";
+const calc=()=>{
+  const rod=RODS[$("pRod").value],ln=LINES[$("pLine").value],bob=BOBS[$("pBob").value],bt=BAIT[$("pBait").value];
+  const ei=+$("pEnc").value,en=ei?ENC[ei-1]:null;
+  const e=en||["",0,0,0,0,0,0,"",""];
+  const lure=Math.max(-50,ln[2]+bob[2]+bt[2]+e[2]);
+  const luck=Math.max(-80,rod[3]+ln[1]+bob[1]+bt[1]+e[3]);
+  const str=Math.min(300,Math.max(-50,rod[4]+ln[3]+bob[3]+e[4]));
+  const salv=rod[5]+bob[4]+e[5];
+  const mut=rod[6]+e[6];
+  const bite=ln[5]+bob[5];
+  let maxT=TIERS.indexOf(rod[2]);
+  if(en&&en[0]==="Abyssal Pact"&&maxT<5)maxT++;
+  const wait=16.5/(1+lure/100);
+  const myth=(1+luck/100)**5,leg=(1+luck/100)**4;
+  const huge=4*(1+str/100),titan=.3*(1+str/100);
+  const gem=Math.min(35,3.5*(1+salv/100));
+  const mu=2.5*(1+mut/100)*(en&&en[0]==="Mutation Surge"?2:1);
+  const S=[["Lure",lure],["Luck",luck],["Strength",str],["Salvage",salv],["Mutation",mut]];
+  const top=Math.max(100,...S.map(s=>Math.abs(s[1])));
+  $("rBars").innerHTML=S.map(([k,v])=>`<div class="bar"><span>${k}</span><div class="t"><div class="f${v<0?" neg":""}" style="width:${Math.abs(v)/top*100}%"></div></div><span class="v">${v>0?"+":""}${v}</span></div>`).join("");
+  $("rOut").innerHTML=[[wait.toFixed(1)+" s","Average wait for a bite"],[bite.toFixed(1)+" s","Bite window to click"],[TIERS[maxT],"Rarest fish you can catch"],[(maxT>=5?"x"+myth.toFixed(1):"Locked"),"Mythic odds vs base"],[(maxT>=4?"x"+leg.toFixed(1):"Locked"),"Legendary odds vs base"],[pct(huge),"Chance of a Huge fish"],[pct(titan),"Chance of a Titanic fish"],[pct(gem),"Gem chance per catch"],[pct(mu),"Mutation chance per catch"]].map(o=>`<div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join("");
+  const notes=[];
+  if(en&&en[8]!=="Always")notes.push(`${en[0]} only counts when: ${en[8]}.`);
+  if(en&&en[7])notes.push(`Also: ${en[7]}.`);
+  notes.push("Trolling cuts the wait by a quarter. Sea events double mutation chance.");
+  $("rNote").textContent=notes.join(" ");
+  try{localStorage.setItem(KEY,JSON.stringify(ids.map(k=>$(k).value)));}catch(e){}
+};
+ids.forEach(k=>$(k).addEventListener("change",calc));
+$("pReset").addEventListener("click",()=>{ids.forEach(k=>$(k).value="0");calc();});
+calc();
+}
+</script>
+</body>
+</html>
