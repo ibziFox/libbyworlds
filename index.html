@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Libby~ Worlds</title>
-<meta name="claude:search" content="A game studio website for Libby~ Worlds, a small VRChat world studio. It opens on a night screenshot of Fox Harbor from Fish and Ships, features the Fish and Ships world with a player guide, teases the tower defense game Last Prompt and VoxScape, then lists other worlds, news and the studio. Square, image-led panels with real game art, like an indie game's home page.">
+<meta name="claude:search" content="A game studio website for Libby~ Worlds, a small VRChat world studio. It opens on a night screenshot of Fox Harbor from Fish and Ships, features the Fish and Ships world with a player guide, then lists other worlds, news and the studio. Square, image-led panels with real game art, like an indie game's home page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
    PICTURE full-bleed illustrated sea scene in the hero; each world card gets drawn key art
    COLOUR sea blues, sky, white foam, fox orange accent, gold for Live, deep ink; sunset sea at night
    TYPE Lilita One display + Nunito text
-   LAYOUT nav, hero with title in the sky, big Fish and Ships feature, next-game teaser band, more worlds, news, studio, footer */
+   LAYOUT nav, hero with title in the sky, big Fish and Ships feature, more worlds, news, studio, footer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1626);--ink:light-dark(#13243a,#eef4ff);--soft:light-dark(#4a5b72,#a9b8cf);--tint:light-dark(#e9f6ff,#15223a);--card:light-dark(#ffffff,#1a2a45);--edge:light-dark(#d5e6f3,#26385a);--fox:#ff7a2f;--fox-ink:light-dark(#c4501a,#ff9a5c);--gold:#ffc900;--sky1:light-dark(#3aa7ff,#1b2350);--sky2:light-dark(#a9e2ff,#7a4a8f);--sky3:light-dark(#e8f8ff,#f08a6a);--sea1:light-dark(#1f8fd6,#2b3f7a);--sea2:light-dark(#0f5a8f,#1a2654);--sea3:light-dark(#0a3f6b,#121a3d);--foam:light-dark(#ffffff,#f3d7e6);--isle:light-dark(#7fbf9a,#5a5a8a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -80,16 +80,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 .ph{position:absolute;right:0;bottom:0;background:rgba(19,36,58,.78);color:#fff;font-size:13px;font-weight:600;padding:5px 10px}
 .tag{position:absolute;left:0;top:16px;font-weight:800;font-size:14px;padding:6px 14px 6px 16px;background:var(--gold);color:#13243a;text-transform:none}
 .tag.soon{background:#fff}
-.tease{background:linear-gradient(120deg,#12161f,#3a1d1a);color:#fff;overflow:hidden}
-.tease .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin:28px 0 30px;align-items:start}
-@media(max-width:820px){.tease .tgrid{grid-template-columns:minmax(0,1fr)}}
-.tease h3{font-size:32px;margin-top:4px}
-.tease .fig{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:4px solid #f1e3c2;margin-bottom:16px}
-.tease p{margin:10px 0 14px;max-width:48ch;color:#e6dcd6;font-weight:600}
-.tease .now{display:inline-block;background:var(--fox);color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:0;margin-bottom:14px}
-.tease ul{margin:0;padding:0;list-style:none;display:grid;gap:0}
-.tease li{display:flex;gap:12px;font-weight:700;border-top:1px solid rgba(255,255,255,.18);padding:14px 0}
-.tease li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;background:var(--fox)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .wcard{display:flex;flex-direction:column}
@@ -133,7 +123,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
       Libby~ Worlds
     </a>
     <div class="links">
-      <a href="#fish-and-ships">Fish and Ships</a><a href="#next">In the works</a><a href="#worlds">Worlds</a><a href="#news">News</a><a href="#studio">Studio</a>
+      <a href="#fish-and-ships">Fish and Ships</a><a href="#worlds">Worlds</a><a href="#news">News</a><a href="#studio">Studio</a>
     </div>
     <a class="btn go" href="#fish-and-ships">Play</a>
   </div>
@@ -150,7 +140,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
   </div>
 </header>
 
-<div class="strip"><div class="wrap"><span>Fish and Ships is live</span><span>New games in the works</span><span>Free to play in VRChat</span></div></div>
+<div class="strip"><div class="wrap"><span>Fish and Ships is live</span><span>Free to play in VRChat</span></div></div>
 
 <section class="band" id="fish-and-ships">
   <div class="wrap">
@@ -167,31 +157,6 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
       </div>
     </div>
     <div class="shots"><img src="img/fish-and-ships-harbor.jpg" alt="Fox Harbor by moonlight, with the steam ship waiting offshore" loading="lazy" width="1600" height="900"><img src="img/fish-and-ships-ship.jpg" alt="The Fish and Ships steam ship at the dock, strung with holiday lights" loading="lazy" width="1600" height="900"></div>
-  </div>
-</section>
-
-<section class="band tease" id="next">
-  <div class="wrap">
-    <span class="now">In the works</span>
-    <h2>Next from the studio</h2>
-    <div class="tgrid">
-      <article>
-        <h3>Last Prompt</h3>
-        <p>A first-person tower defense you can't win. Hold the fortress on a voxel battlefield against an endless army of rogue AI machines, and see how long you last.</p>
-        <ul>
-          <li>Build towers, then fight beside them with your own weapons</li>
-          <li>The ground craters as the battle tears it up</li>
-          <li>Spider swarms, mechs and dive-bombing flyers, with a boss every 10 waves</li>
-          <li>Longer runs earn upgrades for the next try</li>
-        </ul>
-      </article>
-      <article>
-        <img class="fig" src="img/voxscape.jpg" alt="VoxScape at night: a voxel forest of giant red mushrooms and glowing caps under a full moon" loading="lazy" width="1600" height="900">
-        <h3>VoxScape</h3>
-        <p>A voxel adventure built as a tribute to the old-school MMOs that hooked us. Chart a continent one region at a time and level your gathering and crafting skills.</p>
-      </article>
-    </div>
-    <div class="row"><a class="btn alt" href="https://discord.gg/5pDtFr6fb4">Get sneak peeks</a></div>
   </div>
 </section>
 
