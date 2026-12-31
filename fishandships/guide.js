@@ -44,7 +44,7 @@ cover("cLoom","Where the last forge stands, who keeps it and how to use it.",()=
 rows("tParts",D.parts,r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join("")}</tr>`);
 rows("tLines",D.lines,(r,i)=>`<tr ${at("line",r[0])}><td class="c"><div class="it">${th("lines",i)}<b>${esc(r[0])}</b></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[3])}</td><td class="n">${r[5].toFixed(1)} s</td><td>${esc(r[6])}</td><td class="c">${esc(r[7])}</td></tr>`);
 rows("tBobs",D.bobbers,(r,i)=>`<tr ${at("bobber",r[0])}><td><div class="it">${th("bobbers",i)}<div><b>${esc(r[0])}</b>${r[5]?`<br><small>+${r[5]} s bite</small>`:""}</div></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[3])}</td><td class="n">${n(r[4])}</td><td>${esc(r[6])}</td><td class="c">${esc(r[7])}</td></tr>`);
-rows("tBait",D.bait.slice(1),(r,i)=>`<tr ${at("bait",r[0])}><td class="c"><div class="it">${th("bait",i)}<b>${esc(r[0])}</b></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[5])}</td><td>${esc(r[3])}</td><td class="c">${esc(r[4])}</td></tr>`);
+rows("tBait",D.bait.slice(1),(r,i)=>`<tr ${at("bait",r[0])}><td class="c"><div class="it">${th("bait",i+1)}<b>${esc(r[0])}</b></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[5])}</td><td>${esc(r[3])}</td><td class="c">${esc(r[4])}</td></tr>`);
 const tank=r=>`<tr ${at("tank",r[0])}><td><b>${esc(r[0])}</b>${dr(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${esc(r[3])}</td><td class="c">${esc(r[4])}</td></tr>`;
 rows("tTanks",D.tanks,tank);
 // the Aurelis tanks and the gold limit only show once they are in the data
