@@ -170,6 +170,8 @@ td.c{white-space:nowrap}
 .price{position:absolute;left:0;top:14px;max-width:88%;background:var(--sand);padding:6px 24px 6px 14px;font-weight:800;line-height:1.25;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
 .gal.tank .price{position:static;display:inline-block;color:var(--ink);font-size:16px;margin-bottom:8px}
 .tank figcaption p{margin:0}
+.gal.mut{grid-template-columns:repeat(4,minmax(0,1fr))}.gal.mut .price{white-space:nowrap}.gal.mut figure{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.gal.mut{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gal.mut figcaption{padding:12px 10px 14px}.gal.mut h3{font-size:18px}}
 .pow{display:grid;gap:6px;margin:12px 0}
 .pow div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:15px}
 .pow i{height:12px;background:var(--sky)}
@@ -181,7 +183,7 @@ td.c{white-space:nowrap}
 .gal figcaption .r{color:#fff}
 .gal figcaption .nw{color:#0c3a45}
 .gal figure.np{grid-template-rows:1fr;align-items:center}
-.ch{aspect-ratio:1;background:var(--night) url(../img/fas/charms.webp?v=2) 0 0/600% auto no-repeat}
+.ch{aspect-ratio:1;background:var(--night) url(../img/fas/charms.webp?v=3) 0 0/600% auto no-repeat}
 .gal.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,13em),1fr))}
 .fish{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:2px;background:var(--edge);border:2px solid var(--edge)}
 .fi{background:var(--bg);padding:10px 12px;display:flex;gap:12px;align-items:center;min-height:64px}
@@ -491,7 +493,8 @@ footer a:focus-visible{outline-color:#fff}
 <section class="band" id="mutations"><div class="wrap">
   <h2>Mutations</h2>
   <p class="lede">Any creature can come up mutated. The base chance is 2.5%, and your Mutation stat raises it.</p>
-  <div class="tw"><table><thead><tr><th>Mutation</th><th class="n">Sells for</th><th>When</th></tr></thead><tbody id="tMut"></tbody></table></div>
+  <p class="note">Here's one Tidefin Perch in every look, with the normal fish first.</p>
+  <div class="gal stall tank mut" id="gMut"></div>
 </div></section>
 </div>
 
@@ -636,6 +639,6 @@ footer a:focus-visible{outline-color:#fff}
 <footer class="band"><div class="wrap"><span>&copy; 2027 Libby~ Worlds. Not affiliated with VRChat Inc.</span><span><a href="../index.html">Back to Libby~ Worlds</a></span></div></footer>
 
 <script src="data.js?v=716186c5"></script>
-<script src="guide.js?v=1f1f6736"></script>
+<script src="guide.js?v=7ef05328"></script>
 </body>
 </html>
