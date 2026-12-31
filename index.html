@@ -253,7 +253,7 @@ footer a:focus-visible,.under a:focus-visible,.watch a:focus-visible{outline-col
     f.referrerPolicy="strict-origin-when-cross-origin";
     document.addEventListener("securitypolicyviolation",v=>{if(!/^(frame|child|default)-src/.test(v.effectiveDirective||v.violatedDirective)||!box.isConnected)return;
       film.removeEventListener("click",play);box.replaceWith(film);film.focus();say.textContent="The video can't play inside this page. Press the picture to open it on YouTube.";},{once:true});
-    box.append(f);film.replaceWith(box);say.textContent="Playing from YouTube.";f.focus();
+    box.append(f);film.replaceWith(box);say.textContent="Not playing? Watch it on YouTube instead.";f.focus();
   };
   film.addEventListener("click",play);
 }
