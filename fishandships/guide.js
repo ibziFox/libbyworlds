@@ -93,7 +93,7 @@ const hid=f=>!spoil&&(f[1]>5||f[2]>23);
 const PAGE=60;let shown=PAGE;
 $("fArea").innerHTML=`<option value="">Everywhere</option>`+[["At sea",r=>r<13],["Sea events",r=>r>19&&r<24],["The Underburn",r=>r===15||r===16],["Aurelis",r=>r>23]].map(([g,t])=>`<optgroup label="${g}">${Object.keys(D.regions).map(Number).filter(t).map(r=>`<option value="${r}">${esc(area(r))}</option>`).join("")}</optgroup>`).join("");
 $("fTier").innerHTML=`<option value="">Any rarity</option>`+D.tiers.map((t,i)=>`<option value="${i}">${t}</option>`).join("");
-const SHEET=["asc/aurelis-fish","fas/fish-1","fas/fish-2","fas/fish-3"];
+const SHEET=["asc/aurelis-fish","fas/fish-1","fas/fish-2","fas/fish-3","asc/new-fish"];
 const pic=f=>{if(f[5]==null||hid(f))return"";const k=f[5]%1000,x=k%12*72,y=Math.floor(k/12)*72;return`<span class="sp" style="background-image:url(../img/${SHEET[Math.floor(f[5]/1000)]}.webp);background-position:-${x}px -${y}px"></span>`;};
 const drawFish=()=>{
   const a=$("fArea").value,t=$("fTier").value,q=$("fSearch").value.trim().toLowerCase();

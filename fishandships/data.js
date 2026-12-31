@@ -471,13 +471,13 @@ fish:[
 ["Sovereign Guard Sturgeon",4,30,0,1,98],
 ["The Thunderhead Warden",5,30,0,1,99],
 ["Stormward Halo",11,30,0,1,100],
-["The Eternal Bloom",12,11,0,1],
-["The Last Hour",12,5,0,1],
-["The World Serpent",13,12,0,1],
-["Heart of the Volcano",13,2,0,1],
-["The Frozen Eternity",13,3,0,1],
-["The Forgotten God",13,7,0,1],
-["The Endless Dream",13,6,0,1]
+["The Eternal Bloom",12,11,0,1,4000],
+["The Last Hour",12,5,0,1,4001],
+["The World Serpent",13,12,0,1,4002],
+["Heart of the Volcano",13,2,0,1,4003],
+["The Frozen Eternity",13,3,0,1,4004],
+["The Forgotten God",13,7,0,1,4005],
+["The Endless Dream",13,6,0,1,4006]
 ],
 // name, region (-1 anywhere), treasure
 finds:[
