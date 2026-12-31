@@ -168,6 +168,8 @@ td.c{white-space:nowrap}
 .gal.stall figcaption b{display:inline;font-size:inherit}
 .gal.stall .pow span{color:inherit}
 .price{position:absolute;left:0;top:14px;max-width:88%;background:var(--sand);padding:6px 24px 6px 14px;font-weight:800;line-height:1.25;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.gal.tank .price{position:static;display:inline-block;color:var(--ink);font-size:16px;margin-bottom:8px}
+.tank figcaption p{margin:0}
 .pow{display:grid;gap:6px;margin:12px 0}
 .pow div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:15px}
 .pow i{height:12px;background:var(--sky)}
@@ -380,7 +382,7 @@ footer a:focus-visible{outline-color:#fff}
 <section class="band" id="tanks"><div class="wrap">
   <h2>Fish tanks</h2>
   <p class="lede">Your tank sets how many fish you can carry. Buy a bigger one and it switches on at once.</p>
-  <div class="tw"><table><thead><tr><th>Tank</th><th class="n">Holds</th><th class="n">On show</th><th>Where</th><th>Cost</th></tr></thead><tbody id="tTanks"></tbody></table></div>
+  <div class="gal stall tank" id="gTanks"></div>
   <div id="bigTanks"></div>
   <div id="purse"></div>
 </div></section>
@@ -634,6 +636,6 @@ footer a:focus-visible{outline-color:#fff}
 <footer class="band"><div class="wrap"><span>&copy; 2027 Libby~ Worlds. Not affiliated with VRChat Inc.</span><span><a href="../index.html">Back to Libby~ Worlds</a></span></div></footer>
 
 <script src="data.js?v=716186c5"></script>
-<script src="guide.js?v=b911f042"></script>
+<script src="guide.js?v=1f1f6736"></script>
 </body>
 </html>
