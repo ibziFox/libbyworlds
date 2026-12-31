@@ -1100,7 +1100,7 @@ achievements:[
 ["Aurelis",[["A Fleet of Floats","Collect Moonwake, Pocket Tug and Diving Bell","Title: Rigger"],["Cloud Atlas","Find all 22 Cloud Sea species","Title: Sky Naturalist"],["Six Skies","Find a native fish from each of the 6 outer isles","Stormcloud charm"],["Daybreak","Find a Hallowed, an Exalted and an Ascended fish","Dawnwing charm"],["Beyond Ascension","Find all 6 Ascended species","Sixfold Star charm"],["Loose Ends","Finish The Last Knot, Five Bells, Name a Star and Everbloom Seeds","Bobbin Plush charm"],["Off the Loom","Weave a rod at the Loom","Title: Cloudweaver"],["The Whole Pattern","Weave all 9 rods at the Loom","Title: Weaver of Dawn"]],"a"]
 ],
 // name, from. Pictures follow this order, and the last one has none yet
-charmPics:31,
+charmPics:32,
 charms:[
 ["Candy Cane Charm","Winter Festival 2026, until January 3"],
 ["Lava Blob","Achievement Epic Tale"],
