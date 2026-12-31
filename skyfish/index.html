@@ -1160,6 +1160,8 @@ list.addEventListener("keydown",e=>{const a=e.target.closest("a");if(!a)return;
 list.addEventListener("click",e=>{if(e.target.closest("a")){box.value="";box.blur();shut();}});
 document.addEventListener("click",e=>{if(!e.target.closest(".find"))shut();});
 show(!!location.hash);
+// a link from outside: the browser jumps to the section by itself, so go back up to the tabs once it has
+addEventListener("load",()=>{const n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(location.hash&&(!n||n.type==="navigate"))setTimeout(()=>show(true),60);});
 }
 </script>
 </body>

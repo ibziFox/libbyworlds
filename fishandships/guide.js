@@ -252,7 +252,7 @@ const show=jump=>{
   if(nx)$("after").innerHTML=`<div class="wrap"><a href="#${nx[0]}">Next: ${nx[1]}</a></div>`;
   document.querySelectorAll(".hit").forEach(x=>x.classList.remove("hit"));
   if(!jump)return;
-  if(!el||el.id===id){if(id==="start")scrollTo(0,0);else $("sub").parentElement.scrollIntoView();return;}
+  if(!el||el.id===id){scrollTo(0,0);return;}
   el.scrollIntoView(el.matches("section")?undefined:{block:"center"});
   if(!el.matches("section")){el.classList.add("hit");el.tabIndex=-1;el.focus({preventScroll:true});}
 };
@@ -307,4 +307,6 @@ list.addEventListener("keydown",e=>{const a=e.target.closest("a");if(!a)return;
 list.addEventListener("click",e=>{if(e.target.closest("a")){box.value="";box.blur();shut();}});
 document.addEventListener("click",e=>{if(!e.target.closest(".find"))shut();});
 show(!!location.hash);
+// a link from outside: the browser jumps to the section by itself, so go back up to the tabs once it has
+addEventListener("load",()=>{const n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(location.hash&&(!n||n.type==="navigate"))setTimeout(()=>show(true),60);});
 }
