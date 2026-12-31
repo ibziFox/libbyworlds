@@ -59,9 +59,22 @@ nav .wrap{display:flex;align-items:center;gap:0 18px;min-height:68px}
 @media(prefers-reduced-motion:reduce){.hero .ship{animation:none}html{scroll-behavior:auto}}
 .sea{position:relative;height:120px;margin:0 calc(-1*var(--pad)) -1px;background:var(--waves) 50% 0/480px 120px repeat-x}
 .under{background:var(--sea);color:#fff;padding-top:26px}
+.watch{background:var(--sea);color:#fff;padding:26px var(--pad) 0}
+.film{position:relative;display:block;height:0;padding-top:56.25%;box-sizing:content-box;background:var(--tile);color:var(--ink);border-bottom:8px solid var(--deep);overflow:hidden;text-decoration:none}
+.film iframe,.film>img{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film>img{object-fit:cover}
+.film span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.6vw,22px);text-align:center;font-weight:800;font-size:clamp(15px,1.7vw,22px);line-height:1.2}
+.film strong{display:block;font:400 clamp(30px,6.2vw,84px)/.95 "Lilita One",sans-serif}
+.film i{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;font-style:normal;background:var(--coral);color:#33100a;border-bottom:5px solid #d4523c;padding:clamp(7px,1vw,14px) clamp(16px,2.4vw,32px)}
+.film:hover i{background:#ff9280}
+.film svg{width:.9em;height:1.125em;fill:currentColor}
+.film.on{background:#000}
+.watch .head p{text-wrap:balance}
+.watch .note{padding-top:6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;align-items:center;font-weight:600;font-size:16px;min-height:44px}
+.watch .note a{font-weight:800;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:26px}
 .head p{max-width:46ch;color:var(--soft);font-weight:600}
-.under .head p{color:#fff}
+.under .head p,.watch .head p{color:#fff}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .four li{background:var(--card);color:var(--ink);border-bottom:8px solid var(--deep)}
 .four img{display:block;width:100%;background:var(--tile);padding:12px}
@@ -103,10 +116,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 footer div div{display:flex;flex-wrap:wrap;gap:0 22px}
 footer a{font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 footer a:hover{text-decoration:underline}
-footer a:focus-visible,.under a:focus-visible{outline-color:#fff}
+footer a:focus-visible,.under a:focus-visible,.watch a:focus-visible{outline-color:#fff}
 @media(max-width:940px){nav .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}.tabs{order:9;flex:1 0 100%}.tabs a{flex:1 1 auto;justify-content:center;padding:10px 4px;font-size:16px}html{scroll-padding-top:122px}
 .four{grid-template-columns:repeat(2,minmax(0,1fr))}.above,.feat,.about .wrap{grid-template-columns:minmax(0,1fr)}.above img{height:auto;aspect-ratio:16/9;min-height:0}.hero .ship{width:min(700px,92%);margin-top:4px;margin-bottom:-84px}}
-@media(max-width:600px){.hero h1 img{width:min(360px,100%)}.hero .ship{width:112%;max-width:none;margin:8px -6% -78px}.four{gap:12px}.four div{padding:12px 12px 14px;font-size:16px}.four h3{font-size:20px}.two{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr)}.feat p{font-size:17px}}
+@media(max-width:600px){.film>img{inset:-17%;width:134%;height:134%;max-width:none}.film strong{font-size:27px}.hero h1 img{width:min(360px,100%)}.hero .ship{width:112%;max-width:none;margin:8px -6% -78px}.four{gap:12px}.four div{padding:12px 12px 14px;font-size:16px}.four h3{font-size:20px}.two{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr)}.feat p{font-size:17px}}
 @media(max-width:380px){.logo span{display:none}.four{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -132,6 +145,17 @@ footer a:focus-visible,.under a:focus-visible{outline-color:#fff}
   </div>
   <div class="sea"></div>
 </header>
+
+<section class="watch" id="trailer">
+  <div class="wrap">
+    <div class="head"><h2>Watch the trailer</h2><p>42 rods, 8 lines, 15 bobbers, 14 baits and 128 enchants. We did the math.</p></div>
+    <a class="film" href="https://www.youtube.com/watch?v=droLF9It0CY" aria-label="Play the Ascension gameplay trailer, 2 minutes 4 seconds">
+      <img src="img/asc/trailer.webp" alt="" width="1920" height="1080">
+      <span><strong>9,031,680</strong>ways to fish<i><svg viewBox="0 0 8 10" width="24" height="30" aria-hidden="true"><path d="M0 0h2v1h2v1h2v2h2v2H6v2H4v1H2v1H0z"/></svg>Play, 2:04</i></span>
+    </a>
+    <p class="note"><span id="filmsay" role="status">The video loads from YouTube when you press play.</span><a href="https://www.youtube.com/watch?v=droLF9It0CY">Watch on YouTube</a></p>
+  </div>
+</section>
 
 <section class="band under" id="ascension">
   <div class="wrap">
@@ -214,5 +238,25 @@ footer a:focus-visible,.under a:focus-visible{outline-color:#fff}
   </div>
 </footer>
 
+<script>
+// Trailer: nothing comes from YouTube until someone presses play. Without this script, or if the player is blocked, the picture is a plain link to the video
+{
+  const film=document.querySelector(".film"),say=document.getElementById("filmsay");
+  const play=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const box=document.createElement("div"),f=document.createElement("iframe");
+    box.className="film on";
+    f.src="https://www.youtube-nocookie.com/embed/droLF9It0CY?autoplay=1&rel=0&playsinline=1";
+    f.title="Fish and Ships: Ascension gameplay trailer";
+    f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+    f.referrerPolicy="strict-origin-when-cross-origin";
+    document.addEventListener("securitypolicyviolation",v=>{if(!/^(frame|child|default)-src/.test(v.effectiveDirective||v.violatedDirective)||!box.isConnected)return;
+      film.removeEventListener("click",play);box.replaceWith(film);film.focus();say.textContent="The video can't play inside this page. Press the picture to open it on YouTube.";},{once:true});
+    box.append(f);film.replaceWith(box);say.textContent="Playing from YouTube.";f.focus();
+  };
+  film.addEventListener("click",play);
+}
+</script>
 </body>
 </html>
