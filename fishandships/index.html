@@ -204,6 +204,10 @@ td.c{white-space:nowrap}
 .fish{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:2px;background:var(--edge);border:2px solid var(--edge)}
 .fi{background:var(--bg);padding:10px 12px;display:flex;gap:12px;align-items:center;min-height:64px}
 .fi b{display:block;line-height:1.25}
+.fi .ty{display:block;font-size:14px;line-height:1.3;margin-top:3px}.fi .ty b{display:inline}
+.bt{background:var(--sand);padding:10px 14px;margin:0 0 12px;max-width:none}
+@media(max-width:600px){#fish .filters{grid-template-columns:repeat(2,minmax(0,1fr))}#fish .filters label:nth-child(n+3){grid-column:span 2}}
+.link.see{display:block;margin:2px 0 0;text-align:left}
 .fi small{color:var(--soft);font-size:14px}
 .fi .sp{flex:none;width:72px;height:72px;background-color:var(--night);background-size:864px auto}
 .it{display:flex;gap:10px;align-items:center}
@@ -497,8 +501,9 @@ footer a:focus-visible{outline-color:#fff}
 <section class="band" id="fish"><div class="wrap">
   <h2>Fish index</h2>
   <p class="lede" id="fLede"></p>
-  <div class="filters"><label>Area<select id="fArea"></select></label><label>Rarity<select id="fTier"></select></label><label>Name<input id="fSearch" type="search" placeholder="Filter by name"></label></div>
+  <div class="filters"><label>Area<select id="fArea"></select></label><label>Rarity<select id="fTier"></select></label><label>Type and bait<select id="fType"></select></label><label>Name<input id="fSearch" type="search" placeholder="Filter by name"></label></div>
   <p class="note" id="fCount" aria-live="polite" style="margin:0 0 10px"></p>
+  <p class="bt" id="fBait" hidden></p>
   <div class="fish" id="fGrid"></div>
   <button class="link" id="fMore" type="button">Show more</button>
   <div id="fFinds"></div>
@@ -654,7 +659,7 @@ footer a:focus-visible{outline-color:#fff}
 
 <footer class="band"><div class="wrap"><span>&copy; 2027 Libby~ Worlds. Not affiliated with VRChat Inc.</span><span><a href="../index.html">Back to Libby~ Worlds</a></span></div></footer>
 
-<script src="data.js?v=716186c5"></script>
-<script src="guide.js?v=7ef05328"></script>
+<script src="data.js?v=ee685e22"></script>
+<script src="guide.js?v=242c6b43"></script>
 </body>
 </html>

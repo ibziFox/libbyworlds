@@ -44,7 +44,8 @@ cover("cLoom","Where the last forge stands, who keeps it and how to use it.",()=
 rows("tParts",D.parts,r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join("")}</tr>`);
 rows("tLines",D.lines,(r,i)=>`<tr ${at("line",r[0])}><td class="c"><div class="it">${th("lines",i)}<b>${esc(r[0])}</b></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[3])}</td><td class="n">${r[5].toFixed(1)} s</td><td>${esc(r[6])}</td><td class="c">${esc(r[7])}</td></tr>`);
 rows("tBobs",D.bobbers,(r,i)=>`<tr ${at("bobber",r[0])}><td><div class="it">${th("bobbers",i)}<div><b>${esc(r[0])}</b>${r[5]?`<br><small>+${r[5]} s bite</small>`:""}</div></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[3])}</td><td class="n">${n(r[4])}</td><td>${esc(r[6])}</td><td class="c">${esc(r[7])}</td></tr>`);
-rows("tBait",D.bait.slice(1),(r,i)=>`<tr ${at("bait",r[0])}><td class="c"><div class="it">${th("bait",i+1)}<b>${esc(r[0])}</b></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[5])}</td><td>${esc(r[3])}</td><td class="c">${esc(r[4])}</td></tr>`);
+const bites=b=>{const i=D.types.findIndex(t=>t[1]===b);return i>0?` <button class="link see" type="button" data-type="${i}">See these creatures</button>`:"";};
+rows("tBait",D.bait.slice(1),(r,i)=>`<tr ${at("bait",r[0])}><td class="c"><div class="it">${th("bait",i+1)}<b>${esc(r[0])}</b></div></td><td class="n">${n(r[1])}</td><td class="n">${n(r[2])}</td><td class="n">${n(r[5])}</td><td>${esc(r[3])}${bites(r[0])}</td><td class="c">${esc(r[4])}</td></tr>`);
 const tank=r=>`<figure ${at("tank",r[0])}><img src="../img/fas/tank-${slug(r[0].replace("'",""))}.webp?v=2" alt="${esc(r[0])}, full of fish" width="840" height="630" loading="lazy"><figcaption><h3>${esc(r[0])}${dr(r[0])}</h3><span class="price">${esc(r[4])}</span><p>Holds <b>${r[1]}</b> fish, with <b>${r[2]}</b> on show.</p><p>${esc(r[3])}</p></figcaption></figure>`;
 $("gTanks").innerHTML=D.tanks.map(tank).join("");
 // the Aurelis tanks and the gold limit only show once they are in the data
@@ -93,21 +94,26 @@ const hid=f=>!spoil&&(f[1]>5||f[2]>23);
 const PAGE=60;let shown=PAGE;
 $("fArea").innerHTML=`<option value="">Everywhere</option>`+[["At sea",r=>r<13],["Sea events",r=>r>19&&r<24],["The Underburn",r=>r===15||r===16],["Aurelis",r=>r>23]].map(([g,t])=>`<optgroup label="${g}">${Object.keys(D.regions).map(Number).filter(t).map(r=>`<option value="${r}">${esc(area(r))}</option>`).join("")}</optgroup>`).join("");
 $("fTier").innerHTML=`<option value="">Any rarity</option>`+D.tiers.map((t,i)=>`<option value="${i}">${t}</option>`).join("");
+// types: a hidden creature never says its type, and never shows up under one
+$("fType").innerHTML=`<option value="">Any type</option><optgroup label="A bait for these">${D.types.map((t,i)=>t[1]?`<option value="${i}">${esc(t[0])}: ${esc(t[1])}</option>`:"").join("")}</optgroup><optgroup label="No bait targets these"><option value="${D.types.length-1}">Giants</option><option value="0">No type</option></optgroup>`;
+const kind=f=>{const t=D.types[f[6]];return`<span class="ty">${t[1]?`<b>${esc(t[0])}</b><br>Bait: ${esc(t[1])}`:t[0]?`<b>${esc(t[0])}</b><br>No bait targets it`:"No type, no bait targets it"}</span>`;};
 const SHEET=["asc/aurelis-fish","fas/fish-1","fas/fish-2","fas/fish-3","asc/new-fish"];
 const pic=f=>{if(f[5]==null||hid(f))return"";const k=f[5]%1000,x=k%12*72,y=Math.floor(k/12)*72;return`<span class="sp" style="background-image:url(../img/${SHEET[Math.floor(f[5]/1000)]}.webp);background-position:-${x}px -${y}px"></span>`;};
 const drawFish=()=>{
-  const a=$("fArea").value,t=$("fTier").value,q=$("fSearch").value.trim().toLowerCase();
-  const l=D.fish.filter(f=>(a===""||f[2]===+a)&&(t===""||f[1]===+t)&&(!q||(!hid(f)&&f[0].toLowerCase().includes(q)))).sort((x,y)=>x[2]-y[2]||x[1]-y[1]);
+  const a=$("fArea").value,t=$("fTier").value,k=$("fType").value,q=$("fSearch").value.trim().toLowerCase();
+  const l=D.fish.filter(f=>(a===""||f[2]===+a)&&(t===""||f[1]===+t)&&(k===""||(!hid(f)&&f[6]===+k))&&(!q||(!hid(f)&&f[0].toLowerCase().includes(q)))).sort((x,y)=>x[2]-y[2]||x[1]-y[1]);
   const h=l.filter(hid).length;
-  $("fCount").textContent=l.length?`${l.length} ${l.length===1?"creature":"creatures"}${h?`, ${h} still hidden. Show spoilers to see their names.`:"."}`:(q?"No match. Hidden creatures don't show up in a search.":"Nothing of that rarity lives here.");
-  $("fGrid").innerHTML=l.slice(0,shown).map(f=>`<div class="fi"${hid(f)?"":" "+at("fish",f[0])}>${pic(f)}<div><b>${hid(f)?"???":esc(f[0])}${nw(f[4])}</b>${tag(D.tiers[f[1]])} <small>${esc(area(f[2]))}</small></div></div>`).join("");
+  const un=k!==""&&!spoil?" Hidden creatures aren't listed by type. Show spoilers to include them.":"";
+  $("fCount").textContent=l.length?`${l.length} ${l.length===1?"creature":"creatures"}${h?`, ${h} still hidden. Show spoilers to see their names.`:"."}${un}`:un?"No match."+un:(q?"No match. Hidden creatures don't show up in a search.":"Nothing of that rarity lives here.");
+  const ty=k===""?null:D.types[k];$("fBait").hidden=!ty;if(ty)$("fBait").innerHTML=ty[1]?`${esc(ty[0])} are 5x as likely with <b>${esc(ty[1])}</b>. <a href="#bait-${key(ty[1])}">See the bait</a>`:`No bait targets ${ty[0]?esc(ty[0]):"creatures with no type"}. Pick a bait for Luck or speed instead. <a href="#bait">See all bait</a>`;
+  $("fGrid").innerHTML=l.slice(0,shown).map(f=>`<div class="fi"${hid(f)?"":" "+at("fish",f[0])}>${pic(f)}<div><b>${hid(f)?"???":esc(f[0])}${nw(f[4])}</b>${tag(D.tiers[f[1]])} <small>${esc(area(f[2]))}</small>${hid(f)?"":kind(f)}</div></div>`).join("");
   $("fGrid").hidden=!l.length;
   $("fMore").hidden=l.length<=shown;$("fMore").textContent=`Show ${Math.min(PAGE,l.length-shown)} more`;
   const finds=D.finds.map((x,i)=>[...x,i]).filter(x=>a!==""&&(x[1]===+a||(+a===0&&x[1]<0))),nm=k=>finds.filter(x=>x[2]===k).map(x=>`<div class="fi" ${at("find",x[0])}><span class="sp" style="background-image:url(../img/fas/finds.webp);background-position:-${x[3]%12*72}px -${Math.floor(x[3]/12)*72}px"></span><div><b>${esc(x[0])}</b><small>${x[1]<0?"Anywhere at sea":k?"Treasure":"Junk"}</small></div></div>`).join("");
-  $("fFinds").innerHTML=a===""||!finds.length||(+a>23&&!spoil)?"":`${nm(1)?`<h3>Treasure here</h3><div class="fish">${nm(1)}</div>`:""}${nm(0)?`<h3>Junk here</h3><div class="fish">${nm(0)}</div>`:""}`;
+  $("fFinds").innerHTML=a===""||k!==""||!finds.length||(+a>23&&!spoil)?"":`${nm(1)?`<h3>Treasure here</h3><div class="fish">${nm(1)}</div>`:""}${nm(0)?`<h3>Junk here</h3><div class="fish">${nm(0)}</div>`:""}`;
 };
-$("fLede").textContent=`${D.fish.length} creatures across ${D.tiers.length} rarities. Anything past Mythic, and everything in Aurelis, stays ??? until you show spoilers.`;
-["fArea","fTier"].forEach(k=>$(k).addEventListener("change",()=>{shown=PAGE;drawFish();}));
+$("fLede").textContent=`${D.fish.length} creatures across ${D.tiers.length} rarities. Anything past Mythic, and everything in Aurelis, stays ??? until you show spoilers. The type tells you which bait works: the right one makes a creature 5x as likely.`;
+["fArea","fTier","fType"].forEach(k=>$(k).addEventListener("change",()=>{shown=PAGE;drawFish();}));
 $("fSearch").addEventListener("input",()=>{shown=PAGE;drawFish();});
 $("fMore").addEventListener("click",()=>{shown+=PAGE;drawFish();});
 
@@ -158,9 +164,9 @@ $("qSearch").addEventListener("input",drawQ);
 const drawSpoil=()=>{const b=$("spoil");b.setAttribute("aria-pressed",spoil);b.textContent=spoil?"Hide spoilers":"Show spoilers";drawCovers();drawFish();drawQ();};
 $("spoil").addEventListener("click",()=>{spoil=!spoil;opened.clear();save("fas-spoilers",spoil?"1":"0");drawSpoil();});
 document.addEventListener("click",e=>{
-  const o=e.target.closest("[data-open]"),f=e.target.closest("[data-fish]");
+  const o=e.target.closest("[data-open]"),f=e.target.closest("[data-fish]"),ty=e.target.closest("[data-type]");
   if(o){opened.add(o.dataset.open);if(o.dataset.open==="q-sec")npcOpen.add("Tobias");drawCovers();drawQ();}
-  if(f){$("fArea").value=f.dataset.fish;$("fTier").value="";$("fSearch").value="";shown=PAGE;drawFish();location.hash="fish";}
+  if(f||ty){$("fArea").value=f?f.dataset.fish:"";$("fType").value=ty?ty.dataset.type:"";$("fTier").value="";$("fSearch").value="";shown=PAGE;drawFish();location.hash="fish";}
 });
 drawSpoil();
 
@@ -210,7 +216,7 @@ calc();
 const PLACE=[
 ["Start here","New to the ship, or back for the update?",[["start","Your first hour","new player begin beginner tutorial play walkthrough help cast first quest sail"],["ascension","New in Ascension","whats new update 1.2.0 patch expansion"]]],
 ["Gear","What you fish with, and how to make it better.",[["rods","Rods","fishing rod"],["tackle","Lines and bobbers","tackle line bobber bite window"],["bait","Bait","worm luck lure"],["tanks","Fish tanks","bag space full aquarium gold limit purse"],["enchants","Enchants","enchantment list"],["stations","Forges and gems","crafting anvil forge altar"]]],
-["Fish","What you can catch, and how rare it is.",[["fish","Fish index","creatures treasure junk"],["mutations","Mutations","golden prismatic price worth"],["odds","Catch odds","chance rarity rarities common uncommon rare epic legendary mythic celestial astral infernal aetheric obsidian hallowed exalted ascended trolling size fish"]]],
+["Fish","What you can catch, and how rare it is.",[["fish","Fish index","creatures treasure junk type types which bait"],["mutations","Mutations","golden prismatic price worth"],["odds","Catch odds","chance rarity rarities common uncommon rare epic legendary mythic celestial astral infernal aetheric obsidian hallowed exalted ascended trolling size fish"]]],
 ["World","Where to sail, who to meet and what to look for.",[["islands","Islands","map distance sail travel"],["quests","NPCs and quests","characters people missions"],["weather","Weather and events","rain storm sea event night"],["extras","Your ship","skins paint engine speed captain"],["pets","Pets","polly pet mastery training"],["achievements","Achievements and charms","titles rewards"]]],
 ["Planner","Try gear before you buy it.",[["planner","Loadout planner","build calculator best"],["stats","What each stat does","luck lure strength salvage mutation bite window max catch"]]]];
 // the parts of longer pages that people look for by name
@@ -228,8 +234,8 @@ const reach=h=>{
   if(!HOME[k])return null;
   if(k==="rod"&&rodF!=="All"){rodF="All";drawRods();}
   if(k==="enchant"){encF=encR="All";$("encSearch").value="";drawEnc();}
-  if(k==="fish"){const f=D.fish.find(x=>key(x[0])===v);if(f&&!hid(f)){$("fArea").value=$("fTier").value="";$("fSearch").value=f[0];shown=PAGE;drawFish();}}
-  if(k==="find"){const f=D.finds.find(x=>key(x[0])===v);if(f&&(f[1]<24||spoil)){$("fArea").value=String(Math.max(0,f[1]));$("fTier").value=$("fSearch").value="";shown=PAGE;drawFish();}}
+  if(k==="fish"){const f=D.fish.find(x=>key(x[0])===v);if(f&&!hid(f)){$("fArea").value=$("fTier").value=$("fType").value="";$("fSearch").value=f[0];shown=PAGE;drawFish();}}
+  if(k==="find"){const f=D.finds.find(x=>key(x[0])===v);if(f&&(f[1]<24||spoil)){$("fArea").value=String(Math.max(0,f[1]));$("fTier").value=$("fType").value=$("fSearch").value="";shown=PAGE;drawFish();}}
   if(k==="quest"||k==="npc"){const c=KIN[v],p=D.npcs.find(x=>key(x[0])===v),who=k==="npc"?p&&p[0]:c&&!qCovered(c)&&c[0];if(who)npcOpen.add(who);$("qSearch").value="";drawQ();}
   const el=document.getElementById(h);
   return el||(k==="isle"&&D.islands.some(i=>i[1]==="aur"&&key(area(i[0]))===v)?$("aurelis-islands"):$(HOME[k]));
@@ -267,7 +273,7 @@ const all=()=>{
   each("Rod","rod",D.rods,r=>r[1]);each("Line","line",D.lines);each("Bobber","bobber",D.bobbers);each("Bait","bait",D.bait.slice(1));
   each("Tank","tank",D.tanks);if(open("cTanks"))each("Tank","tank",D.bigTanks||[]);
   each("Enchant","enchant",D.enchants,r=>r[1]);
-  each("Fish","fish",D.fish.filter(f=>!hid(f)),f=>D.tiers[f[1]]+", "+area(f[2]));
+  each("Fish","fish",D.fish.filter(f=>!hid(f)),f=>D.tiers[f[1]]+", "+area(f[2])+(f[6]?", "+D.types[f[6]][0]:""));
   D.finds.filter(f=>f[1]<24||spoil).forEach(f=>add(f[2]?"Treasure":"Junk",f[0],"find-"+key(f[0]),f[1]<0?"Anywhere at sea":area(f[1])));
   each("NPC","npc",D.npcs.filter(p=>!p[1].includes("Aurelis")||open("q-aur")),p=>p[1]);
   D.quests.filter(c=>!qCovered(c)).forEach(c=>c[4].forEach(q=>add("Quest",q[0],"quest-"+key(q[0]),c[0])));
